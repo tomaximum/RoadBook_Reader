@@ -8,13 +8,15 @@
     --accent-green: #00e676;
     --accent-red: #ff1744;
     --text-primary: #ffffff;
-    --text-secondary: #9e9e9e;
+    --text-secondary: #aaaaaa;
     --instr-font: 'Orbitron', sans-serif;
     --mono-font: 'Roboto Mono', monospace;
     --main-font: 'Inter', sans-serif;
+    --glass-bg: rgba(25, 25, 25, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 body, html {
     margin: 0; padding: 0;
@@ -26,17 +28,16 @@ body, html {
     user-select: none;
 }
 
-/* Carbon Fiber Texture Utility */
+/* Premium Carbon Fiber Texture */
 .carbon-bg {
     background: 
-        linear-gradient(27deg, #151515 5px, transparent 5px) 0 5px,
-        linear-gradient(207deg, #151515 5px, transparent 5px) 10px 0px,
-        linear-gradient(27deg, #222 5px, transparent 5px) 0px 10px,
-        linear-gradient(207deg, #222 5px, transparent 5px) 10px 5px,
-        linear-gradient(90deg, #1b1b1b 10px, transparent 10px),
-        linear-gradient(#1d1d1d 25%, #1a1a1a 25%, #1a1a1a 50%, transparent 50%, transparent 75%, #242424 75%, #242424);
-    background-color: #131313;
-    background-size: 20px 20px;
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        linear-gradient(45deg, #111 25%, transparent 25%),
+        linear-gradient(-45deg, #111 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #111 75%),
+        linear-gradient(-45deg, transparent 75%, #111 75%);
+    background-size: 4px 4px;
+    background-color: #0a0a0a;
 }
 
 /* App Layout */
@@ -48,113 +49,127 @@ body, html {
 
 /* Sidebar Dashboard */
 .sidebar-dashboard {
-    width: 280px;
+    width: 300px;
     background-color: var(--sidebar-bg);
-    border-right: 2px solid #222;
+    border-right: 1px solid #333;
     display: flex;
     flex-direction: column;
-    padding: 10px;
-    box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+    padding: 15px;
+    box-shadow: 10px 0 30px rgba(0,0,0,0.8);
     z-index: 100;
-    /* Carbon effect */
-    background: 
-        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
-        linear-gradient(27deg, #151515 5px, transparent 5px) 0 5px,
-        linear-gradient(207deg, #151515 5px, transparent 5px) 10px 0px;
-    background-size: 100% 100%, 20px 20px;
+    position: relative;
+    overflow-y: auto;
 }
 
+/* Instrument Glassmorphism */
 .dash-instrument {
-    background: rgba(40, 40, 40, 0.3);
-    border: 1px solid #333;
-    border-radius: 8px;
-    padding: 10px;
-    margin-bottom: 10px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    position: relative;
-    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    transition: transform 0.2s ease;
 }
 
 .dash-label {
-    font-size: 0.65rem;
+    font-size: 0.7rem;
     color: var(--text-secondary);
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 5px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
     align-self: flex-start;
+    text-transform: uppercase;
 }
 
 .dash-value {
     font-family: var(--instr-font);
     font-size: 2.2rem;
     color: #fff;
-    text-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+    text-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
 }
 
-.odo-main .dash-value { color: var(--accent-cyan); font-size: 2.8rem; }
-.highlight-yellow { color: #000 !important; background: var(--accent-yellow); padding: 5px 15px; border-radius: 4px; width: 100%; text-align: center; }
+.odo-main { border-left: 4px solid var(--accent-cyan); }
+.odo-main .dash-value { color: var(--accent-cyan); font-size: 3.2rem; line-height: 1; }
+
+.cap-main { border-left: 4px solid var(--accent-red); }
+.highlight-yellow { 
+    color: #000 !important; 
+    background: var(--accent-yellow); 
+    padding: 2px 10px; 
+    border-radius: 4px; 
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(255, 234, 0, 0.3);
+}
 
 .dash-controls {
-    display: flex;
-    gap: 5px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
     width: 100%;
-    margin-top: 10px;
+    margin-top: 15px;
 }
 
 .dash-btn {
-    flex: 1;
-    background: #222;
+    background: rgba(40, 40, 40, 0.8);
     border: 1px solid #444;
     color: #fff;
-    padding: 8px 0;
-    border-radius: 4px;
-    font-size: 0.7rem;
+    padding: 10px 0;
+    border-radius: 6px;
+    font-size: 0.75rem;
     cursor: pointer;
     font-family: var(--mono-font);
+    font-weight: bold;
+    transition: all 0.1s;
 }
 
-.dash-btn:active { background: var(--accent-cyan); color: #000; }
+.dash-btn:active { background: var(--accent-cyan); color: #000; border-color: #fff; transform: scale(0.95); }
 
-/* Compass Pro */
+/* Compass Styling */
 .compass-circle {
-    width: 100px;
-    height: 100px;
+    width: 120px;
+    height: 120px;
     border-radius: 50%;
     border: 2px solid #333;
     position: relative;
     margin-top: 10px;
-    background: radial-gradient(circle, #222 0%, #111 100%);
+    background: radial-gradient(circle, #1a1a1a 0%, #050505 100%);
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
 }
 
 .needle-pro {
     position: absolute;
     top: 50%; left: 50%;
-    width: 4px; height: 45px;
-    background: var(--accent-red);
+    width: 6px; height: 50px;
+    background: linear-gradient(to bottom, var(--accent-red) 50%, #fff 50%);
     transform-origin: 50% 100%;
     transform: translate(-50%, -100%);
     clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
     z-index: 10;
+    box-shadow: 0 0 5px rgba(255, 23, 68, 0.5);
 }
 
 .compass-cardinal {
     position: absolute;
     font-family: var(--instr-font);
-    font-size: 0.8rem;
-    color: #555;
-    font-weight: bold;
+    font-size: 0.9rem;
+    color: #444;
+    font-weight: 900;
 }
-.N { top: 5px; left: 50%; transform: translateX(-50%); color: var(--accent-red); }
-.E { right: 5px; top: 50%; transform: translateY(-50%); }
-.S { bottom: 5px; left: 50%; transform: translateX(-50%); }
-.W { left: 5px; top: 50%; transform: translateY(-50%); }
+.N { top: 8px; left: 50%; transform: translateX(-50%); color: var(--accent-red); }
+.E { right: 8px; top: 50%; transform: translateY(-50%); }
+.S { bottom: 8px; left: 50%; transform: translateX(-50%); }
+.W { left: 8px; top: 50%; transform: translateY(-50%); }
 
 /* Next Dist Instrument */
 .next-dist {
-    background: rgba(255, 234, 0, 0.05);
-    border-color: rgba(255, 234, 0, 0.3);
+    background: rgba(255, 234, 0, 0.08);
+    border-color: rgba(255, 234, 0, 0.2);
+    border-left: 4px solid var(--accent-yellow);
 }
 .next-dist .dash-value { color: var(--accent-yellow); font-size: 1.8rem; }
 
@@ -162,80 +177,93 @@ body, html {
 .dash-info-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
 .info-item {
-    background: rgba(30, 30, 30, 0.5);
+    background: rgba(20, 20, 20, 0.6);
     border: 1px solid #333;
-    border-radius: 6px;
-    padding: 8px;
+    border-radius: 8px;
+    padding: 10px;
     text-align: center;
 }
 
-.info-label { font-size: 0.6rem; color: var(--text-secondary); margin-bottom: 2px; }
-.info-value { font-family: var(--instr-font); font-size: 1.2rem; }
+.info-label { font-size: 0.65rem; color: #777; margin-bottom: 4px; font-weight: bold; }
+.info-value { font-family: var(--instr-font); font-size: 1.3rem; color: #ddd; }
 
 /* Dash Footer */
 .dash-footer {
     margin-top: auto;
     padding-top: 15px;
-    border-top: 1px solid #333;
+    border-top: 1px solid #222;
+    display: flex;
+    flex-direction: column;
 }
 
 .brand-title {
     font-family: var(--instr-font);
-    font-size: 1.2rem;
-    font-weight: bold;
+    font-size: 1.1rem;
+    font-weight: 900;
     color: var(--accent-cyan);
     text-align: center;
-    margin-bottom: 5px;
-    letter-spacing: 2px;
+    margin-bottom: 8px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
 }
 
 #clock-value {
     font-family: var(--mono-font);
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     color: var(--text-secondary);
     text-align: center;
     margin-bottom: 15px;
+    background: #000;
+    padding: 5px;
+    border-radius: 4px;
 }
 
 .status-row {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     font-size: 0.7rem;
-    color: #555;
-    margin-bottom: 10px;
+    color: #666;
+    margin-bottom: 12px;
+    padding: 0 5px;
 }
 
+.status-indicator { display: flex; align-items: center; gap: 5px; }
+
 .status-dot {
-    width: 8px; height: 8px;
+    width: 10px; height: 10px;
     border-radius: 50%;
     background: var(--accent-red);
 }
-.status-dot.active { background: var(--accent-green); box-shadow: 0 0 5px var(--accent-green); }
+.status-dot.active { background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
 
 .btn-config {
     width: 100%;
-    background: transparent;
-    border: 1px solid #444;
-    color: #fff;
-    padding: 10px;
-    border-radius: 6px;
+    background: #111;
+    border: 1px solid #333;
+    color: #888;
+    padding: 12px;
+    border-radius: 8px;
     cursor: pointer;
-    font-size: 0.8rem;
-    font-weight: bold;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1px;
 }
+
+.btn-config:hover { background: #1a1a1a; color: #fff; border-color: #555; }
 
 /* Roadbook Main Area */
 .roadbook-main {
     flex: 1;
     background: #000;
     overflow-y: scroll;
-    padding: 0;
-    scroll-snap-type: y mandatory;
+    padding: 30vh 0; /* Allow first and last notes to be centered */
+    scroll-snap-type: y proximity;
     scrollbar-width: thin;
     scrollbar-color: #333 transparent;
 }
@@ -243,107 +271,153 @@ body, html {
 /* Waypoint Card 3-Sector Design */
 .waypoint-card {
     display: flex;
-    height: 240px;
+    height: 280px;
     width: 100%;
-    border-bottom: 2px solid #222;
-    scroll-snap-align: start;
-    background: #111;
+    border-bottom: 4px solid #111;
+    scroll-snap-align: center;
+    background: #000;
+    opacity: 0.4;
+    transition: all 0.3s ease;
+    position: relative;
 }
 
 .waypoint-card.active {
-    background: #161616;
-    border-left: 10px solid var(--accent-cyan);
+    opacity: 1;
+    transform: scale(1.02);
+    box-shadow: 0 0 40px rgba(0, 229, 255, 0.15);
+    z-index: 5;
+    background: #050505;
 }
+
+/* Sector labels overlay for clarity */
+.waypoint-card::after {
+    content: "DIST | TULIPE | NOTES";
+    position: absolute;
+    top: -20px;
+    left: 0;
+    font-size: 0.6rem;
+    color: #333;
+    letter-spacing: 5px;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+}
+.waypoint-card.active::after { opacity: 1; top: 2px; color: #555; }
 
 /* Sector 1: Distances */
 .sec-dist {
-    width: 120px;
+    width: 160px;
     display: flex;
     flex-direction: column;
-    border-right: 2px solid #333;
-    padding: 10px;
-    background: #0a0a0a;
+    border-right: 4px solid #1a1a1a;
+    padding: 15px;
+    background: #080808;
+    justify-content: space-between;
 }
 
 .total-km {
     font-family: var(--instr-font);
-    font-size: 2rem;
-    font-weight: bold;
+    font-size: 2.8rem;
+    font-weight: 900;
     color: #fff;
-    line-height: 1;
+    line-height: 0.9;
 }
 
 .partial-km {
-    margin-top: auto;
     font-family: var(--mono-font);
-    font-size: 1.2rem;
-    color: var(--text-secondary);
+    font-size: 1.5rem;
+    color: var(--accent-cyan);
+    font-weight: bold;
 }
 
 .note-num {
-    align-self: flex-end;
-    background: #333;
-    color: #fff;
-    width: 30px; height: 30px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    align-self: flex-start;
+    background: #222;
+    color: #aaa;
+    padding: 4px 10px;
+    border-radius: 4px;
     font-size: 0.8rem;
-    font-weight: bold;
+    font-weight: 900;
+    font-family: var(--instr-font);
 }
 
 /* Sector 2: Tulip */
 .sec-tulip {
-    flex: 1.5;
-    background: white; /* Paper feel */
+    flex: 1.2;
+    background: white; /* Contrast remains #fff for paper roadbooks */
     display: flex;
     justify-content: center;
     align-items: center;
-    border-right: 2px solid #333;
-    padding: 10px;
+    border-right: 4px solid #1a1a1a;
+    padding: 20px;
+    /* Subtle paper texture */
+    background-image: 
+        radial-gradient(circle at 100% 100%, white 0, white 3px, transparent 3px),
+        linear-gradient(to right, #eee, #fff 10%, #fff 90%, #eee);
+}
+
+.active .sec-tulip {
+    background-color: #fff;
 }
 
 .tulip-img {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
+    filter: contrast(1.1) brightness(1);
 }
 
 /* Sector 3: Notes & Dangers */
 .sec-notes {
     flex: 1;
     background: #fff;
-    padding: 10px;
+    padding: 15px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
+    gap: 10px;
 }
 
 .notes-img {
     max-width: 100%;
-    max-height: 100%;
+    max-height: 70%;
     object-fit: contain;
 }
 
 .note-text {
-    font-size: 1.1rem;
-    font-weight: bold;
+    font-size: 1.3rem;
+    font-weight: 900;
     color: #000;
     text-align: center;
-    line-height: 1.2;
+    line-height: 1.1;
     text-transform: uppercase;
 }
 
 .cap-badge {
-    align-self: flex-end;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
     font-family: var(--instr-font);
-    font-size: 1rem;
+    font-size: 1.2rem;
     color: #000;
-    font-weight: bold;
-    border: 2px solid #000;
-    padding: 2px 5px;
+    font-weight: 900;
+    border: 3px solid #000;
+    padding: 2px 8px;
+    background: #fff;
+}
+
+/* Danger Markers Styling */
+.danger-marker {
+    background: #ff1744;
+    color: #fff;
+    font-weight: 900;
+    font-family: var(--instr-font);
+    font-size: 1.5rem;
+    padding: 5px 15px;
+    transform: skewX(-15deg);
+    margin-top: 10px;
 }
 
 /* Empty State Styling */
@@ -353,25 +427,90 @@ body, html {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    color: #555;
+    color: #444;
+    text-align: center;
+}
+
+.rally-logo {
+    width: 120px;
+    height: 120px;
+    background: var(--accent-cyan);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.5,18L15.4,15.5L18,14.6L15.4,13.7L14.5,11.2L13.6,13.7L11,14.6L13.6,15.5L14.5,18M14.5,1.5L13.6,4L11,4.9L13.6,5.8L14.5,8.3L15.4,5.8L18,4.9L15.4,4L14.5,1.5M7,11.5L5.7,15L2,16.3L5.7,17.6L7,21.1L8.3,17.6L12,16.3L8.3,15L7,11.5Z'/%3E%3C/svg%3E") no-repeat center;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.5,18L15.4,15.5L18,14.6L15.4,13.7L14.5,11.2L13.6,13.7L11,14.6L13.6,15.5L14.5,18M14.5,1.5L13.6,4L11,4.9L13.6,5.8L14.5,8.3L15.4,5.8L18,4.9L15.4,4L14.5,1.5M7,11.5L5.7,15L2,16.3L5.7,17.6L7,21.1L8.3,17.6L12,16.3L8.3,15L7,11.5Z'/%3E%3C/svg%3E") no-repeat center;
+    margin-bottom: 20px;
 }
 
 .btn-start {
-    margin-top: 20px;
-    background: var(--accent-cyan);
+    margin-top: 30px;
+    background: linear-gradient(135deg, var(--accent-cyan), #00b8d4);
     border: none;
-    padding: 15px 40px;
-    border-radius: 30px;
-    font-weight: bold;
-    font-size: 1.1rem;
+    padding: 18px 50px;
+    border-radius: 40px;
+    color: #000;
+    font-weight: 900;
+    font-size: 1.2rem;
     cursor: pointer;
-    box-shadow: 0 10px 30px rgba(0, 229, 255, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 229, 255, 0.4);
+    transition: all 0.2s;
+    letter-spacing: 1px;
+}
+.btn-start:active { transform: scale(0.95); box-shadow: 0 5px 20px rgba(0, 229, 255, 0.2); }
+
+/* Modals */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.hidden { display: none; }
+
+.modal-content {
+    background: #111;
+    border: 1px solid #333;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: #333;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Settings Group */
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
 }
 
 /* Responsive adjustments for mobile phones (portrait) */
 @media (max-width: 768px) {
     .dashboard-layout { flex-direction: column; }
-    .sidebar-dashboard { width: 100%; height: auto; flex-direction: row; flex-wrap: wrap; }
-    .dash-instrument { width: calc(50% - 5px); margin-bottom: 5px; }
-    .dash-footer { width: 100%; border-top: none; padding-top: 5px; flex-direction: row; }
+    .sidebar-dashboard { width: 100%; height: auto; min-height: 200px; border-right: none; border-bottom: 1px solid #333; }
+    .dash-instrument { margin-bottom: 8px; }
+    .dash-info-grid { margin-bottom: 10px; }
+    .waypoint-card { height: 220px; }
+    .sec-dist { width: 110px; padding: 10px; }
+    .total-km { font-size: 1.8rem; }
+    .note-text { font-size: 1.1rem; }
+}
+
+@media (min-width: 1200px) {
+    .sidebar-dashboard { width: 350px; }
 }

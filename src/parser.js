@@ -31,17 +31,27 @@ export class OpenRallyParser {
             let openRallyData = {};
             
             if (extensions) {
-                // We use * selector because of namespaces (openrally:)
                 openRallyData = {
                     distance: this._extractExtensionValue(extensions, "distance"),
-                    tulip: this._extractExtensionValue(extensions, "tulip"), // Can be base64 or URL
+                    tulip: this._extractExtensionValue(extensions, "tulip"),
                     notes: this._extractExtensionValue(extensions, "notes") || desc || comment,
                     cap: this._extractExtensionValue(extensions, "cap"),
                     icon: this._extractExtensionValue(extensions, "icon"),
                     isDss: extensions.querySelector("*|dss") !== null,
                     isAss: extensions.querySelector("*|ass") !== null,
                 };
+            } else {
+                openRallyData = {
+                    notes: desc || comment
+                };
             }
+
+            // Danger Level Detection (!!!, !!, !)
+            let dangerLevel = 0;
+            const fullText = (openRallyData.notes || "").toUpperCase();
+            if (fullText.includes("!!!")) dangerLevel = 3;
+            else if (fullText.includes("!!")) dangerLevel = 2;
+            else if (fullText.includes("!")) dangerLevel = 1;
 
             // Fallback for distance calculation if not provided by OpenRally
             let partialDist = 0;
@@ -60,6 +70,7 @@ export class OpenRallyParser {
                 notes: openRallyData.notes,
                 tulip: openRallyData.tulip,
                 cap: openRallyData.cap,
+                danger: dangerLevel,
                 isControl: openRallyData.isDss || openRallyData.isAss,
             };
 
@@ -69,6 +80,7 @@ export class OpenRallyParser {
             return waypoint;
         });
     }
+
 
     /**
      * Extracts values from extensions handling potential namespaces

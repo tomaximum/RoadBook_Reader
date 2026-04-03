@@ -12,7 +12,9 @@ export class NavigationManager {
         
         // Settings/Flags
         this.gpsActive = false;
+        this.autoScroll = localStorage.getItem('autoScroll') === 'true';
     }
+
 
     start() {
         if (!("geolocation" in navigator)) {
