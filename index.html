@@ -13,50 +13,67 @@
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body class="dark-theme">
-    <div id="app">
-        <!-- Header: Odometer & CAP -->
-        <header class="cockpit-header">
-            <div class="instrument odo-box" id="odo-container">
-                <div class="label">ODO (km)</div>
-                <div class="value" id="odo-value">000.00</div>
-                <div class="controls">
-                    <button id="odo-minus" class="btn-micro">-10m</button>
-                    <button id="odo-reset" class="btn-micro">RESET</button>
-                    <button id="odo-plus" class="btn-micro">+10m</button>
+    <div id="app" class="dashboard-layout">
+        <!-- Sidebar Dashboard: Fixed Left -->
+        <aside class="sidebar-dashboard">
+            <div class="dash-instrument odo-main" id="odo-container">
+                <div class="dash-label">ODO KM</div>
+                <div class="dash-value" id="odo-value">000.00</div>
+                <div class="dash-controls">
+                    <button id="odo-minus" class="dash-btn">-10m</button>
+                    <button id="odo-reset" class="dash-btn">RST</button>
+                    <button id="odo-plus" class="dash-btn">+10m</button>
                 </div>
             </div>
             
-            <div class="instrument cap-box">
-                <div class="label">CAP</div>
-                <div class="value" id="cap-value">360°</div>
-                <div class="compass-viz">
-                    <div id="compass-needle" class="needle"></div>
+            <div class="dash-instrument cap-main">
+                <div class="dash-label">CAP</div>
+                <div class="dash-value highlight-yellow" id="cap-value">360°</div>
+                <div class="compass-circle">
+                    <div id="compass-needle" class="needle-pro"></div>
+                    <div class="compass-cardinal N">N</div>
+                    <div class="compass-cardinal E">E</div>
+                    <div class="compass-cardinal S">S</div>
+                    <div class="compass-cardinal W">W</div>
                 </div>
             </div>
 
-            <div class="instrument speed-box">
-                <div class="label">KM/H</div>
-                <div class="value" id="speed-value">0</div>
+            <div class="dash-instrument next-dist">
+                <div class="dash-label">PROCHAIN (m)</div>
+                <div class="dash-value" id="next-dist-value">---</div>
             </div>
-        </header>
 
-        <!-- Main: Roadbook Scroll -->
-        <main class="roadbook-container" id="roadbook-list">
+            <div class="dash-info-grid">
+                <div class="info-item">
+                    <div class="info-label">KPH</div>
+                    <div class="info-value" id="speed-value">0</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">NOTE</div>
+                    <div class="info-value" id="note-counter">0/0</div>
+                </div>
+            </div>
+
+            <div class="dash-footer">
+                <div class="brand-title">AXEQUAD PRO</div>
+                <div id="clock-value">00:00:00</div>
+                <div class="status-row">
+                    <span id="gps-status" class="status-dot"></span>
+                    <span id="battery-status">100%</span>
+                </div>
+                <button id="settings-toggle" class="btn-config">CONFIG</button>
+            </div>
+        </aside>
+
+        <!-- Main Roadbook Area: Scrollable -->
+        <main class="roadbook-main" id="roadbook-list">
             <div class="empty-state">
-                <p>Aucun roadbook chargé</p>
+                <div class="rally-logo"></div>
+                <p>Roadbook Reader Pro</p>
                 <input type="file" id="file-input" accept=".gpx" hidden>
-                <button class="btn-primary" onclick="document.getElementById('file-input').click()">Ouvrir un fichier .gpx</button>
+                <button class="btn-start" onclick="document.getElementById('file-input').click()">CHARGER GPX</button>
             </div>
         </main>
-
-        <!-- Footer / Hidden Controls -->
-        <footer class="cockpit-footer">
-            <div id="status-bar">
-                <span id="gps-status" class="status-indicator">GPS: OFF</span>
-                <span id="file-status" class="status-indicator">OFFLINE</span>
-            </div>
-            <button id="settings-toggle" class="btn-icon">⚙️</button>
-        </footer>
     </div>
 
     <!-- Modals / Settings -->

@@ -1,203 +1,307 @@
 :root {
-    --bg-color: #0d0d0d;
-    --card-bg: #1a1a1a;
-    --accent-red: #ff3b3b;
+    --bg-color: #050505;
+    --sidebar-bg: #0a0a0a;
+    --card-bg: #111111;
+    --paper-white: #ffffff;
+    --accent-yellow: #ffea00;
+    --accent-cyan: #00e5ff;
     --accent-green: #00e676;
-    --accent-blue: #2196f3;
+    --accent-red: #ff1744;
     --text-primary: #ffffff;
-    --text-secondary: #aaaaaa;
-    --instrument-font: 'Orbitron', sans-serif;
+    --text-secondary: #9e9e9e;
+    --instr-font: 'Orbitron', sans-serif;
     --mono-font: 'Roboto Mono', monospace;
     --main-font: 'Inter', sans-serif;
-    --border-radius: 8px;
-    --shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-    --cockpit-shadow: inset 0 0 50px rgba(0, 0, 0, 1);
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body, html {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
     background: var(--bg-color);
     color: var(--text-primary);
     font-family: var(--main-font);
-    overflow: hidden; /* We handle scrolling in main container */
+    overflow: hidden;
     user-select: none;
-    -webkit-tap-highlight-color: transparent;
 }
 
-/* App Container */
-#app {
+/* Carbon Fiber Texture Utility */
+.carbon-bg {
+    background: 
+        linear-gradient(27deg, #151515 5px, transparent 5px) 0 5px,
+        linear-gradient(207deg, #151515 5px, transparent 5px) 10px 0px,
+        linear-gradient(27deg, #222 5px, transparent 5px) 0px 10px,
+        linear-gradient(207deg, #222 5px, transparent 5px) 10px 5px,
+        linear-gradient(90deg, #1b1b1b 10px, transparent 10px),
+        linear-gradient(#1d1d1d 25%, #1a1a1a 25%, #1a1a1a 50%, transparent 50%, transparent 75%, #242424 75%, #242424);
+    background-color: #131313;
+    background-size: 20px 20px;
+}
+
+/* App Layout */
+.dashboard-layout {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Sidebar Dashboard */
+.sidebar-dashboard {
+    width: 280px;
+    background-color: var(--sidebar-bg);
+    border-right: 2px solid #222;
     display: flex;
     flex-direction: column;
-    height: 100vh;
-    background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
-}
-
-/* Header / Cockpit Instruments */
-.cockpit-header {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 15px;
-    padding: 15px;
-    background: #000;
-    border-bottom: 2px solid #333;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
-    height: 160px;
-    z-index: 10;
-}
-
-.instrument {
-    background: #111;
-    border: 1px solid #333;
-    border-radius: var(--border-radius);
     padding: 10px;
+    box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+    z-index: 100;
+    /* Carbon effect */
+    background: 
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        linear-gradient(27deg, #151515 5px, transparent 5px) 0 5px,
+        linear-gradient(207deg, #151515 5px, transparent 5px) 10px 0px;
+    background-size: 100% 100%, 20px 20px;
+}
+
+.dash-instrument {
+    background: rgba(40, 40, 40, 0.3);
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    text-align: center;
     position: relative;
     overflow: hidden;
 }
 
-.instrument::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 5px;
-    background: var(--accent-red);
-}
-
-.odo-box::before { background: var(--accent-green); }
-.cap-box::before { background: var(--accent-blue); }
-
-.instrument .label {
-    font-size: 0.7rem;
+.dash-label {
+    font-size: 0.65rem;
     color: var(--text-secondary);
-    font-weight: bold;
-    text-transform: uppercase;
+    font-weight: 700;
     letter-spacing: 1px;
+    margin-bottom: 5px;
+    align-self: flex-start;
 }
 
-.instrument .value {
-    font-family: var(--instrument-font);
-    font-size: 1.8rem;
-    margin: 5px 0;
-    color: #fff;
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
-}
-
-.odo-box .value {
+.dash-value {
+    font-family: var(--instr-font);
     font-size: 2.2rem;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
 }
 
-.instrument .controls {
+.odo-main .dash-value { color: var(--accent-cyan); font-size: 2.8rem; }
+.highlight-yellow { color: #000 !important; background: var(--accent-yellow); padding: 5px 15px; border-radius: 4px; width: 100%; text-align: center; }
+
+.dash-controls {
     display: flex;
     gap: 5px;
     width: 100%;
+    margin-top: 10px;
 }
 
-.btn-micro {
+.dash-btn {
     flex: 1;
     background: #222;
     border: 1px solid #444;
     color: #fff;
-    font-size: 0.6rem;
-    padding: 5px 0;
+    padding: 8px 0;
     border-radius: 4px;
+    font-size: 0.7rem;
     cursor: pointer;
     font-family: var(--mono-font);
 }
 
-.btn-micro:active {
-    background: #444;
-}
+.dash-btn:active { background: var(--accent-cyan); color: #000; }
 
-/* Compass Viz */
-.compass-viz {
-    width: 40px;
-    height: 40px;
+/* Compass Pro */
+.compass-circle {
+    width: 100px;
+    height: 100px;
     border-radius: 50%;
-    border: 1px solid #444;
+    border: 2px solid #333;
     position: relative;
-    margin-top: 5px;
+    margin-top: 10px;
+    background: radial-gradient(circle, #222 0%, #111 100%);
 }
 
-.needle {
+.needle-pro {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 2px;
-    height: 20px;
+    top: 50%; left: 50%;
+    width: 4px; height: 45px;
     background: var(--accent-red);
-    transform-origin: bottom center;
-    transform: translate(-50%, -100%) rotate(0deg);
-    transition: transform 0.3s ease;
+    transform-origin: 50% 100%;
+    transform: translate(-50%, -100%);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    z-index: 10;
 }
 
-/* Main Roadbook Scroll */
-.roadbook-container {
+.compass-cardinal {
+    position: absolute;
+    font-family: var(--instr-font);
+    font-size: 0.8rem;
+    color: #555;
+    font-weight: bold;
+}
+.N { top: 5px; left: 50%; transform: translateX(-50%); color: var(--accent-red); }
+.E { right: 5px; top: 50%; transform: translateY(-50%); }
+.S { bottom: 5px; left: 50%; transform: translateX(-50%); }
+.W { left: 5px; top: 50%; transform: translateY(-50%); }
+
+/* Next Dist Instrument */
+.next-dist {
+    background: rgba(255, 234, 0, 0.05);
+    border-color: rgba(255, 234, 0, 0.3);
+}
+.next-dist .dash-value { color: var(--accent-yellow); font-size: 1.8rem; }
+
+/* Dashboard Info Grid */
+.dash-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.info-item {
+    background: rgba(30, 30, 30, 0.5);
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 8px;
+    text-align: center;
+}
+
+.info-label { font-size: 0.6rem; color: var(--text-secondary); margin-bottom: 2px; }
+.info-value { font-family: var(--instr-font); font-size: 1.2rem; }
+
+/* Dash Footer */
+.dash-footer {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid #333;
+}
+
+.brand-title {
+    font-family: var(--instr-font);
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--accent-cyan);
+    text-align: center;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+#clock-value {
+    font-family: var(--mono-font);
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent-red);
+}
+.status-dot.active { background: var(--accent-green); box-shadow: 0 0 5px var(--accent-green); }
+
+.btn-config {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #444;
+    color: #fff;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* Roadbook Main Area */
+.roadbook-main {
     flex: 1;
+    background: #000;
     overflow-y: scroll;
     padding: 0;
     scroll-snap-type: y mandatory;
-    background: #050505;
-    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #333 transparent;
 }
 
-.roadbook-container::-webkit-scrollbar {
-    width: 10px;
-}
-.roadbook-container::-webkit-scrollbar-thumb {
-    background: #333;
-    border-radius: 5px;
-}
-
-/* Roadbook Note Item */
+/* Waypoint Card 3-Sector Design */
 .waypoint-card {
-    display: grid;
-    grid-template-columns: 80px 140px 1fr 60px;
-    height: 200px;
+    display: flex;
+    height: 240px;
+    width: 100%;
     border-bottom: 2px solid #222;
     scroll-snap-align: start;
-    background: var(--card-bg);
+    background: #111;
 }
 
 .waypoint-card.active {
-    background: #1a2a1a;
-    border-left: 8px solid var(--accent-green);
-    box-shadow: inset 0 0 20px rgba(0, 230, 118, 0.1);
+    background: #161616;
+    border-left: 10px solid var(--accent-cyan);
 }
 
-.col-dist {
+/* Sector 1: Distances */
+.sec-dist {
+    width: 120px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    border-right: 1px solid #333;
+    border-right: 2px solid #333;
     padding: 10px;
-    font-family: var(--mono-font);
-    gap: 15px;
+    background: #0a0a0a;
 }
 
-.total-dist { font-size: 1.4rem; font-weight: bold; color: var(--accent-green); letter-spacing: -1px; }
-.partial-dist { font-size: 1rem; color: var(--text-secondary); opacity: 0.7; }
+.total-km {
+    font-family: var(--instr-font);
+    font-size: 2rem;
+    font-weight: bold;
+    color: #fff;
+    line-height: 1;
+}
 
-.col-tulip {
+.partial-km {
+    margin-top: auto;
+    font-family: var(--mono-font);
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+.note-num {
+    align-self: flex-end;
+    background: #333;
+    color: #fff;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* Sector 2: Tulip */
+.sec-tulip {
+    flex: 1.5;
+    background: white; /* Paper feel */
     display: flex;
     justify-content: center;
     align-items: center;
-    border-right: 1px solid #333;
-    padding: 5px;
-    background: #fff; /* High contrast for tulips */
+    border-right: 2px solid #333;
+    padding: 10px;
 }
 
 .tulip-img {
@@ -206,16 +310,15 @@ body, html {
     object-fit: contain;
 }
 
-.col-notes {
-    padding: 5px;
+/* Sector 3: Notes & Dangers */
+.sec-notes {
+    flex: 1;
+    background: #fff;
+    padding: 10px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    font-size: 0.9rem;
-    line-height: 1.2;
-    background: #fff; /* Consistent with tulip background */
-    border-right: 1px solid #333;
 }
 
 .notes-img {
@@ -224,101 +327,51 @@ body, html {
     object-fit: contain;
 }
 
-.col-cap {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background: #111;
-    font-family: var(--instrument-font);
-    font-size: 1.3rem;
-    color: var(--accent-blue);
-    text-shadow: 0 0 5px rgba(33, 150, 243, 0.5);
-}
-
-/* Empty State */
-.empty-state {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    gap: 20px;
+.note-text {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #000;
     text-align: center;
-    color: var(--text-secondary);
+    line-height: 1.2;
+    text-transform: uppercase;
 }
 
-.btn-primary {
-    background: var(--accent-green);
-    border: none;
-    padding: 12px 24px;
-    border-radius: 30px;
+.cap-badge {
+    align-self: flex-end;
+    font-family: var(--instr-font);
+    font-size: 1rem;
     color: #000;
     font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 4px 15px rgba(0, 230, 118, 0.4);
+    border: 2px solid #000;
+    padding: 2px 5px;
 }
 
-/* Footer Stuff */
-.cockpit-footer {
-    height: 40px;
-    background: #000;
-    border-top: 1px solid #333;
+/* Empty State Styling */
+.empty-state {
+    height: 100%;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 15px;
-    font-size: 0.7rem;
-    color: var(--text-secondary);
-}
-
-.status-indicator {
-    margin-right: 10px;
-}
-
-.btn-icon {
-    background: transparent;
-    border: none;
-    color: #fff;
-    cursor: pointer;
-    font-size: 1.2rem;
-}
-
-/* Modals */
-.modal {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0, 0, 0, 0.9);
-    display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    z-index: 100;
+    color: #555;
 }
 
-.modal.hidden { display: none; }
-
-.modal-content {
-    background: #1a1a1a;
-    padding: 30px;
-    border-radius: var(--border-radius);
-    width: 90%;
-    max-width: 400px;
-    border: 1px solid #444;
-}
-
-.setting-group {
-    margin-bottom: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.btn-secondary {
-    width: 100%;
-    background: #333;
+.btn-start {
+    margin-top: 20px;
+    background: var(--accent-cyan);
     border: none;
-    color: #fff;
-    padding: 10px;
-    border-radius: 4px;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1.1rem;
     cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 229, 255, 0.3);
+}
+
+/* Responsive adjustments for mobile phones (portrait) */
+@media (max-width: 768px) {
+    .dashboard-layout { flex-direction: column; }
+    .sidebar-dashboard { width: 100%; height: auto; flex-direction: row; flex-wrap: wrap; }
+    .dash-instrument { width: calc(50% - 5px); margin-bottom: 5px; }
+    .dash-footer { width: 100%; border-top: none; padding-top: 5px; flex-direction: row; }
 }
