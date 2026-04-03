@@ -1,0 +1,41 @@
+# ============================
+# DONNÉES PERSONNELLES - NE JAMAIS COMMITTER
+# ============================
+
+# Fichiers GPX (contiennent des données de position personnelles)
+*.gpx
+
+# ============================
+# Node.js / Vite
+# ============================
+node_modules/
+dist/
+.vite/
+
+# ============================
+# Fichiers de développement / test
+# ============================
+test_parser.js
+*.test.js
+*.spec.js
+
+# ============================
+# Système d'exploitation
+# ============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================
+# Éditeurs
+# ============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ============================
+# Logs
+# ============================
+*.log
+npm-debug.log*

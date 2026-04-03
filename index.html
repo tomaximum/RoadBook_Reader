@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Roadbook Reader</title>
+    <meta name="description" content="Lecteur de roadbook numérique OpenRally pour rallye-raid.">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <link rel="stylesheet" href="src/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div id="app">
+        <!-- Header: Odometer & CAP -->
+        <header class="cockpit-header">
+            <div class="instrument odo-box" id="odo-container">
+                <div class="label">ODO (km)</div>
+                <div class="value" id="odo-value">000.00</div>
+                <div class="controls">
+                    <button id="odo-minus" class="btn-micro">-10m</button>
+                    <button id="odo-reset" class="btn-micro">RESET</button>
+                    <button id="odo-plus" class="btn-micro">+10m</button>
+                </div>
+            </div>
+            
+            <div class="instrument cap-box">
+                <div class="label">CAP</div>
+                <div class="value" id="cap-value">360°</div>
+                <div class="compass-viz">
+                    <div id="compass-needle" class="needle"></div>
+                </div>
+            </div>
+
+            <div class="instrument speed-box">
+                <div class="label">KM/H</div>
+                <div class="value" id="speed-value">0</div>
+            </div>
+        </header>
+
+        <!-- Main: Roadbook Scroll -->
+        <main class="roadbook-container" id="roadbook-list">
+            <div class="empty-state">
+                <p>Aucun roadbook chargé</p>
+                <input type="file" id="file-input" accept=".gpx" hidden>
+                <button class="btn-primary" onclick="document.getElementById('file-input').click()">Ouvrir un fichier .gpx</button>
+            </div>
+        </main>
+
+        <!-- Footer / Hidden Controls -->
+        <footer class="cockpit-footer">
+            <div id="status-bar">
+                <span id="gps-status" class="status-indicator">GPS: OFF</span>
+                <span id="file-status" class="status-indicator">OFFLINE</span>
+            </div>
+            <button id="settings-toggle" class="btn-icon">⚙️</button>
+        </footer>
+    </div>
+
+    <!-- Modals / Settings -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Paramètres</h2>
+            <div class="setting-group">
+                <label>Mode de défilement</label>
+                <select id="scroll-mode">
+                    <option value="manual">Manuel</option>
+                    <option value="auto">Auto (GPS)</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label>Inverser télécommande</label>
+                <input type="checkbox" id="invert-remote">
+            </div>
+            <button id="close-modal" class="btn-secondary">Fermer</button>
+        </div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
